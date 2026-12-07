@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آموزشگاه | Sara Fathi | کلاس زبان و ریاضی</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
+  body {
+    min-height: 100vh; padding: 20px; display: flex; flex-direction: column;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%; animation: gradientBG 15s ease infinite;
+    position: relative; overflow-x: hidden;
+  }
+  @keyframes gradientBG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  body::before, body::after {
+    content: ''; position: fixed; border-radius: 50%; background: rgba(255,255,255,0.15);
+    z-index: 0; animation: float 8s ease-in-out infinite;
+  }
+  body::before { width: 300px; height: 300px; top: -100px; right: -100px; }
+  body::after { width: 200px; height: 200px; bottom: -50px; left: -50px; animation-delay: 3s; }
+  @keyframes float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-30px) scale(1.1)} }
+  .container { max-width: 900px; margin: 0 auto; width: 100%; flex: 1; position: relative; z-index: 1; }
+  header { text-align: center; color: white; padding: 25px 0 15px; }
+  header h1 { font-size: 2.3rem; margin-bottom: 8px; text-shadow: 0 4px 20px rgba(0,0,0,0.25); letter-spacing: -0.5px; }
+  header p { opacity: 0.95; font-size: 1.05rem; }
+  .nav { display: flex; justify-content: center; gap: 12px; margin-bottom: 25px; flex-wrap: wrap; }
+  .nav button {
+    padding: 12px 24px; border: none; border-radius: 50px; background: rgba(255,255,255,0.2);
+    color: white; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 0.95rem;
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  .nav button:hover { background: rgba(255,255,255,0.35); transform: translateY(-2px); }
+  .nav button.active { background: white; color: #e73c7e; box-shadow: 0 8px 25px rgba(0,0,0,0.2); transform: translateY(-2px); }
+  .card {
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(20px); border-radius: 24px; padding: 35px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.25); margin-bottom: 20px; animation: slideUp 0.5s ease;
+  }
+  @keyframes slideUp { from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:translateY(0)} }
+  .hidden { display: none !important; }
+  h2 { color: #2d1b4e; margin-bottom: 22px; font-size: 1.5rem; }
+  .form-group { margin-bottom: 18px; }
+  label { display: block; margin-bottom: 8px; color: #4a3f6b; font-weight: 600; font-size: 0.95rem; }
+  input, select {
+    width: 100%; padding: 13px 16px; border: 2px solid #e8e3f3; border-radius: 12px;
+    font-size: 1rem; font-family: inherit; background: #faf9ff; transition: all 0.3s;
+  }
+  input:focus, select:focus { outline: none; border-color: #e73c7e; background: white; box-shadow: 0 0 0 4px rgba(231,60,126,0.12); }
+  .courses { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+  .course-option input { display: none; }
+  .course-option label {
+    display: block; padding: 22px 15px; border: 2px solid #e8e3f3; border-radius: 16px;
+    text-align: center; cursor: pointer; transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    font-weight: 600; background: #faf9ff; position: relative;
+  }
+  .course-option label::after {
+    content: '✓'; position: absolute; top: 8px; left: 8px; width: 22px; height: 22px;
+    border-radius: 50%; background: #e73c7e; color: white; display: flex; align-items: center;
+    justify-content: center; font-size: 0.8rem; opacity: 0; transform: scale(0); transition: all 0.3s;
+  }
+  .course-option input:checked + label::after { opacity: 1; transform: scale(1); }
+  .course-option input:checked + label {
+    border-color: #e73c7e; background: linear-gradient(135deg, #fff5f9, #ffe8f1);
+    color: #e73c7e; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(231,60,126,0.2);
+  }
+  .course-option label:hover { border-color: #e73c7e; transform: translateY(-2px); }
+  .course-option .icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+  .btn {
+    width: 100%; padding: 15px; background: linear-gradient(135deg, #e73c7e 0%, #ee7752 100%);
+    color: white; border: none; border-radius: 12px; font-size: 1.05rem; font-weight: 700;
+    cursor: pointer; transition: all 0.3s; font-family: inherit; box-shadow: 0 8px 20px rgba(231,60,126,0.35);
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(231,60,126,0.5); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .btn.small { padding: 8px 16px; width: auto; font-size: 0.88rem; box-shadow: none; }
+  .btn.danger { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+  .message {
+    display: none; margin-top: 15px; padding: 13px; border-radius: 12px;
+    text-align: center; font-weight: 600; animation: slideUp 0.3s ease;
+  }
+  .message.success { display: block; background: #d4f5e0; color: #1e8449; border: 1px solid #a9e5c2; }
+  .message.error { display: block; background: #fde0e0; color: #a93226; border: 1px solid #f5b7b1; }
+  .user-card {
+    border: 2px solid #f0ebfa; border-radius: 16px; padding: 20px; margin-bottom: 15px;
+    background: linear-gradient(135deg, #fdfcff, #f8f5ff); transition: all 0.3s;
+  }
+  .user-card:hover { border-color: #e73c7e; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(231,60,126,0.1); }
+  .user-card h3 { color: #e73c7e; margin-bottom: 10px; font-size: 1.15rem; }
+  .user-card p { margin: 5px 0; color: #555; font-size: 0.95rem; }
+  .badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; margin-top: 10px; }
+  .badge.green { background: #d4f5e0; color: #1e8449; }
+  .badge.red { background: #fde0e0; color: #a93226; }
+  .badge.yellow { background: #fff3cd; color: #856404; }
+  .loading { display: inline-block; width: 18px; height: 18px; border: 3px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; margin-left: 8px; vertical-align: middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  footer { text-align: center; color: white; padding: 30px 0 10px; margin-top: 20px; position: relative; z-index: 1; }
+  footer .contact {
+    background: rgba(255,255,255,0.18); display: inline-block; padding: 20px 40px;
+    border-radius: 20px; backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+  footer .contact h3 { margin-bottom: 10px; font-size: 1.15rem; }
+  footer .contact p { margin: 5px 0; font-size: 1rem; }
+  footer .contact strong { font-size: 1.1rem; }
+  .login-box { max-width: 400px; margin: 0 auto; }
+  .live-toast {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
+    background: linear-gradient(135deg, #27ae60, #229954); color: white;
+    padding: 14px 28px; border-radius: 50px; font-weight: 700; font-size: 0.95rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 9999;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); pointer-events: none;
+  }
+  .live-toast.show { transform: translateX(-50%) translateY(0); }
+  @media (max-width: 600px) {
+    .courses { grid-template-columns: 1fr; }
+    .card { padding: 24px; }
+    header h1 { font-size: 1.6rem; }
+    footer .contact { padding: 15px 25px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🎓 آموزشگاه</h1>
+    <p>کلاس‌های زبان و ریاضی با بهترین اساتید</p>
+  </header>
+
+  <div class="nav">
+    <button id="nav-register" class="active" onclick="showPage('register')">📝 ثبت‌نام</button>
+    <button id="nav-login" onclick="showPage('login')">🔐 ورود</button>
+  </div>
+
+  <!-- صفحه ثبت‌نام -->
+  <div id="page-register" class="card">
+    <h2>فرم ثبت‌نام</h2>
+    <form id="regForm">
+      <div class="form-group">
+        <label for="name">نام و نام خانوادگی *</label>
+        <input type="text" id="name" placeholder="مثلاً علی رضایی" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">شماره تماس *</label>
+        <input type="tel" id="phone" placeholder="09123456789" required>
+      </div>
+      <div class="form-group">
+        <label for="password">رمز عبور (برای پنل شخصی) *</label>
+        <input type="password" id="password" placeholder="حداقل ۴ کاراکتر" required>
+      </div>
+      <div class="form-group">
+        <label for="email">ایمیل (اختیاری)</label>
+        <input type="email" id="email" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>کلاس‌های مورد نظر (می‌تونی هر دو رو انتخاب کنی) *</label>
+        <div class="courses">
+          <div class="course-option">
+            <input type="checkbox" name="course" id="lang" value="زبان">
+            <label for="lang"><span class="icon">🌍</span>کلاس زبان</label>
+          </div>
+          <div class="course-option">
+            <input type="checkbox" name="course" id="math" value="ریاضی">
+            <label for="math"><span class="icon">📐</span>کلاس ریاضی</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="level">سطح</label>
+        <select id="level">
+          <option value="">انتخاب کنید</option>
+          <option value="مبتدی">مبتدی</option>
+          <option value="متوسط">متوسط</option>
+          <option value="پیشرفته">پیشرفته</option>
+        </select>
+      </div>
+      <button type="submit" class="btn" id="regBtn">ثبت‌نام ✅</button>
+      <div class="message" id="regMsg"></div>
+    </form>
+  </div>
+
+  <!-- صفحه ورود -->
+  <div id="page-login" class="card hidden">
+    <div class="login-box">
+      <h2 style="text-align:center;">ورود به پنل کاربری</h2>
+      <form id="userLoginForm">
+        <div class="form-group">
+          <label for="loginPhone">شماره تماس</label>
+          <input type="tel" id="loginPhone" placeholder="09123456789" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">رمز عبور</label>
+          <input type="password" id="loginPassword" placeholder="رمز عبور" required>
+        </div>
+        <button type="submit" class="btn" id="loginBtn">ورود</button>
+        <div class="message" id="loginMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- پنل کاربر -->
+  <div id="page-userPanel" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+      <h2 style="margin:0;">پنل شخصی</h2>
+      <div style="display:flex; gap:8px;">
+        <button class="btn small" onclick="refreshUserPanel()" style="background:linear-gradient(135deg,#23a6d5,#23d5ab);">🔄 بروزرسانی</button>
+        <button class="btn small danger" onclick="logout()">خروج</button>
+      </div>
+    </div>
+    <div id="userInfo"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="contact">
+    <h3>📞 ارتباط با ما</h3>
+    <p>شماره تماس: <strong>09036125184</strong></p>
+    <p>مدیریت: <strong>Sara Fathi</strong></p>
+  </div>
+</footer>
+
+<div class="live-toast" id="liveToast"></div>
+
+<script>
+  // ==================== تنظیمات ====================
+  const API_URL = 'https://sara-backend.javadmavad0138.workers.dev';
+
+  // ==================== ابزارها ====================
+  function showMsg(el, text, type) {
+    el.textContent = text;
+    el.className = 'message ' + type;
+    setTimeout(() => { el.className = 'message'; }, 6000);
+  }
+
+  function showToast(text) {
+    const toast = document.getElementById('liveToast');
+    toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  function setLoading(btn, isLoading, originalText) {
+    if (isLoading) {
+      btn.disabled = true;
+      btn.innerHTML = originalText + ' <span class="loading"></span>';
+    } else {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  }
+
+  function showPage(page) {
+    document.querySelectorAll('[id^="page-"]').forEach(p => p.classList.add('hidden'));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+
+    if (page === 'register') {
+      document.getElementById('page-register').classList.remove('hidden');
+      document.getElementById('nav-register').classList.add('active');
+    } else if (page === 'login') {
+      document.getElementById('page-login').classList.remove('hidden');
+      document.getElementById('nav-login').classList.add('active');
+    } else if (page === 'userPanel') {
+      document.getElementById('page-userPanel').classList.remove('hidden');
+    }
+  }
+
+  // ==================== ثبت‌نام ====================
+  document.getElementById('regForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('regBtn');
+    const msg = document.getElementById('regMsg');
+
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const password = document.getElementById('password').value;
+    const email = document.getElementById('email').value.trim();
+    const selectedCourses = Array.from(document.querySelectorAll('input[name="course"]:checked')).map(c => c.value);
+    const level = document.getElementById('level').value;
+
+    if (!name || !phone || !password) { showMsg(msg, 'لطفاً نام، شماره تماس و رمز عبور را وارد کنید.', 'error'); return; }
+    if (password.length < 4) { showMsg(msg, 'رمز عبور باید حداقل ۴ کاراکتر باشد.', 'error'); return; }
+    if (selectedCourses.length === 0) { showMsg(msg, 'حداقل یک کلاس انتخاب کن.', 'error'); return; }
+
+    setLoading(btn, true, 'ثبت‌نام ✅');
+    try {
+      const res = await fetch(`${API_URL}/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, password, email, courses: selectedCourses, level })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showMsg(msg, data.error || 'خطا در ثبت‌نام', 'error');
+      } else {
+        showMsg(msg, `🎉 ${name} عزیز، ثبت‌نام شما در (${selectedCourses.join(' + ')}) انجام شد!`, 'success');
+        this.reset();
+      }
+    } catch (err) {
+      showMsg(msg, 'خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.', 'error');
+    } finally {
+      setLoading(btn, false, 'ثبت‌نام ✅');
+    }
+  });
+
+  // ==================== ورود کاربر ====================
+  document.getElementById('userLoginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    const msg = document.getElementById('loginMsg');
+
+    const phone = document.getElementById('loginPhone').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    setLoading(btn, true, 'ورود');
+    try {
+      const res = await fetch(`${API_URL}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone, password })
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showMsg(msg, data.error || 'شماره تماس یا رمز عبور اشتباه است.', 'error');
+      } else {
+        localStorage.setItem('current_user', JSON.stringify(data));
+        renderUserPanel(data);
+        showPage('userPanel');
+      }
+    } catch (err) {
+      showMsg(msg, 'خطا در ارتباط با سرور.', 'error');
+    } finally {
+      setLoading(btn, false, 'ورود');
+    }
+  });
+
+  // ==================== رندر پنل کاربر ====================
+  function renderUserPanel(user) {
+    const statusClass = user.status === 'تایید شده' ? 'green' : (user.status === 'رد شده' ? 'red' : 'yellow');
+    const coursesText = user.courses ? user.courses.join(' + ') : '—';
+    document.getElementById('userInfo').innerHTML = `
+      <div class="user-card">
+        <h3>👤 ${user.name}</h3>
+        <p>📞 شماره تماس: ${user.phone}</p>
+        <p>📧 ایمیل: ${user.email || '—'}</p>
+        <p>📚 کلاس‌ها: <strong>${coursesText}</strong></p>
+        <p>📊 سطح: ${user.level}</p>
+        <p>📅 تاریخ ثبت‌نام: ${user.created_at || '—'}</p>
+        <span class="badge ${statusClass}">وضعیت: ${user.status}</span>
+      </div>
+    `;
+  }
+
+  // ==================== بروزرسانی دستی پنل کاربر ====================
+  async function refreshUserPanel() {
+    const currentUserRaw = localStorage.getItem('current_user');
+    if (!currentUserRaw) return;
+    const currentUser = JSON.parse(currentUserRaw);
+
+    try {
+      const res = await fetch(`${API_URL}/user/${currentUser.id}`);
+      if (!res.ok) {
+        showToast('❌ خطا در بروزرسانی');
+        return;
+      }
+      const freshUser = await res.json();
+      const oldStatus = currentUser.status;
+      localStorage.setItem('current_user', JSON.stringify(freshUser));
+      renderUserPanel(freshUser);
+
+      if (oldStatus !== freshUser.status) {
+        showToast(`📢 وضعیت شما تغییر کرد: ${freshUser.status}`);
+      } else {
+        showToast('✅ اطلاعات بروزرسانی شد');
+      }
+    } catch (err) {
+      showToast('❌ خطا در ارتباط با سرور');
+    }
+  }
+
+  // ==================== خروج ====================
+  function logout() {
+    localStorage.removeItem('current_user');
+    showPage('register');
+  }
+
+  // ==================== چک دوره‌ای وضعیت (هر ۱۰ ثانیه) ====================
+  // اینطوری کاربر لازم نیست دستی رفرش کنه — خودکار وضعیتش آپدیت می‌شه
+  setInterval(async () => {
+    const currentUserRaw = localStorage.getItem('current_user');
+    if (!currentUserRaw) return;
+    const currentUser = JSON.parse(currentUserRaw);
+    if (!currentUser.id) return;
+
+    try {
+      const res = await fetch(`${API_URL}/user/${currentUser.id}`);
+      if (!res.ok) return;
+      const freshUser = await res.json();
+      if (freshUser.status !== currentUser.status) {
+        localStorage.setItem('current_user', JSON.stringify(freshUser));
+        renderUserPanel(freshUser);
+        showToast(`📢 وضعیت شما تغییر کرد: ${freshUser.status}`);
+      }
+    } catch (err) { /* بی‌صدا نادیده بگیر */ }
+  }, 10000);
+
+  // ==================== بازیابی نشست ====================
+  (function init() {
+    const currentUserRaw = localStorage.getItem('current_user');
+    if (currentUserRaw) {
+      const currentUser = JSON.parse(currentUserRaw);
+      renderUserPanel(currentUser);
+      showPage('userPanel');
+      // بروزرسانی فوری از سرور
+      refreshUserPanel();
+    }
+  })();
+</script>
+</body>
+</html>

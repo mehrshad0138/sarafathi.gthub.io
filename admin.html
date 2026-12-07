@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت | آموزشگاه</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
+  body {
+    min-height: 100vh; padding: 20px; display: flex; flex-direction: column;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a3093, #a044ff);
+    background-size: 400% 400%; animation: gradientBG 15s ease infinite;
+    position: relative; overflow-x: hidden;
+  }
+  @keyframes gradientBG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+  .container { max-width: 1000px; margin: 0 auto; width: 100%; flex: 1; position: relative; z-index: 1; }
+  header { text-align: center; color: white; padding: 25px 0 15px; }
+  header h1 { font-size: 2rem; margin-bottom: 8px; text-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+  header p { opacity: 0.9; font-size: 1rem; }
+  .card {
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(20px); border-radius: 24px; padding: 35px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.35); margin-bottom: 20px; animation: slideUp 0.5s ease;
+  }
+  @keyframes slideUp { from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:translateY(0)} }
+  .hidden { display: none !important; }
+  h2 { color: #2d1b4e; margin-bottom: 22px; font-size: 1.5rem; }
+  .form-group { margin-bottom: 18px; }
+  label { display: block; margin-bottom: 8px; color: #4a3f6b; font-weight: 600; font-size: 0.95rem; }
+  input {
+    width: 100%; padding: 13px 16px; border: 2px solid #e8e3f3; border-radius: 12px;
+    font-size: 1rem; font-family: inherit; background: #faf9ff; transition: all 0.3s;
+  }
+  input:focus { outline: none; border-color: #6a3093; background: white; box-shadow: 0 0 0 4px rgba(106,48,147,0.12); }
+  .btn {
+    width: 100%; padding: 15px; background: linear-gradient(135deg, #6a3093 0%, #a044ff 100%);
+    color: white; border: none; border-radius: 12px; font-size: 1.05rem; font-weight: 700;
+    cursor: pointer; transition: all 0.3s; font-family: inherit; box-shadow: 0 8px 20px rgba(106,48,147,0.35);
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(106,48,147,0.5); }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .btn.small { padding: 8px 16px; width: auto; font-size: 0.88rem; box-shadow: none; }
+  .btn.danger { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+  .btn.success { background: linear-gradient(135deg, #27ae60, #229954); }
+  .btn.gray { background: linear-gradient(135deg, #95a5a6, #7f8c8d); }
+  .btn.blue { background: linear-gradient(135deg, #23a6d5, #23d5ab); }
+  .message {
+    display: none; margin-top: 15px; padding: 13px; border-radius: 12px;
+    text-align: center; font-weight: 600; animation: slideUp 0.3s ease;
+  }
+  .message.success { display: block; background: #d4f5e0; color: #1e8449; border: 1px solid #a9e5c2; }
+  .message.error { display: block; background: #fde0e0; color: #a93226; border: 1px solid #f5b7b1; }
+  .user-card {
+    border: 2px solid #f0ebfa; border-radius: 16px; padding: 20px; margin-bottom: 15px;
+    background: linear-gradient(135deg, #fdfcff, #f8f5ff); transition: all 0.3s;
+  }
+  .user-card:hover { border-color: #6a3093; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(106,48,147,0.1); }
+  .user-card h3 { color: #6a3093; margin-bottom: 10px; font-size: 1.15rem; }
+  .user-card p { margin: 5px 0; color: #555; font-size: 0.95rem; }
+  .badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 700; margin-top: 10px; }
+  .badge.green { background: #d4f5e0; color: #1e8449; }
+  .badge.red { background: #fde0e0; color: #a93226; }
+  .badge.yellow { background: #fff3cd; color: #856404; }
+  .admin-actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .empty { text-align: center; color: #999; padding: 40px; font-size: 1.05rem; }
+  .stat-box {
+    background: linear-gradient(135deg, #f3ebff, #e8dcff); padding: 18px;
+    border-radius: 14px; text-align: center; transition: all 0.3s;
+  }
+  .stat-box:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(106,48,147,0.15); }
+  .stat-box .num { font-size: 2rem; font-weight: 800; color: #6a3093; }
+  .stat-box .lbl { font-size: 0.88rem; color: #666; margin-top: 4px; }
+  .login-box { max-width: 400px; margin: 40px auto; }
+  .loading { display: inline-block; width: 18px; height: 18px; border: 3px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; margin-left: 8px; vertical-align: middle; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .live-toast {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px);
+    background: linear-gradient(135deg, #27ae60, #229954); color: white;
+    padding: 14px 28px; border-radius: 50px; font-weight: 700; font-size: 0.95rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 9999;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); pointer-events: none;
+  }
+  .live-toast.show { transform: translateX(-50%) translateY(0); }
+  @media (max-width: 600px) {
+    .card { padding: 24px; }
+    header h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>👨‍💼 پنل مدیریت</h1>
+    <p>مدیریت ثبت‌نام‌های آموزشگاه</p>
+  </header>
+
+  <!-- صفحه لاگین ادمین -->
+  <div id="page-login" class="card">
+    <div class="login-box">
+      <h2 style="text-align:center;">ورود ادمین</h2>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminPass">رمز ادمین</label>
+          <input type="password" id="adminPass" placeholder="رمز ادمین را وارد کنید" required>
+        </div>
+        <button type="submit" class="btn" id="adminLoginBtn">ورود</button>
+        <div class="message" id="loginMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- پنل ادمین -->
+  <div id="page-panel" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+      <h2 style="margin:0;">مدیریت ثبت‌نام‌ها</h2>
+      <div style="display:flex; gap:8px;">
+        <button class="btn small blue" onclick="renderAdminPanel()">🔄 بروزرسانی</button>
+        <button class="btn small danger" onclick="logout()">خروج</button>
+      </div>
+    </div>
+    <div id="adminStats" style="margin-bottom:20px;"></div>
+    <div id="adminList"></div>
+  </div>
+</div>
+
+<div class="live-toast" id="liveToast"></div>
+
+<script>
+  // ==================== تنظیمات ====================
+  const API_URL = 'https://sara-backend.javadmavad0138.workers.dev';
+  const ADMIN_PASSWORD = 'admin1234';  // ← رمز ادمین رو اینجا عوض کن
+
+  // ==================== ابزارها ====================
+  function showMsg(el, text, type) {
+    el.textContent = text;
+    el.className = 'message ' + type;
+    setTimeout(() => { el.className = 'message'; }, 5000);
+  }
+
+  function showToast(text) {
+    const toast = document.getElementById('liveToast');
+    toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  function setLoading(btn, isLoading, originalText) {
+    if (isLoading) {
+      btn.disabled = true;
+      btn.innerHTML = originalText + ' <span class="loading"></span>';
+    } else {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  }
+
+  // ==================== ورود ادمین ====================
+  document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const pass = document.getElementById('adminPass').value;
+    const msg = document.getElementById('loginMsg');
+    if (pass !== ADMIN_PASSWORD) { showMsg(msg, 'رمز ادمین اشتباه است.', 'error'); return; }
+    sessionStorage.setItem('is_admin', 'true');
+    showPanel();
+  });
+
+  function showPanel() {
+    document.getElementById('page-login').classList.add('hidden');
+    document.getElementById('page-panel').classList.remove('hidden');
+    renderAdminPanel();
+  }
+
+  // ==================== رندر پنل ادمین ====================
+  async function renderAdminPanel() {
+    const statsEl = document.getElementById('adminStats');
+    const listEl = document.getElementById('adminList');
+
+    statsEl.innerHTML = '<div class="empty">در حال بارگذاری...</div>';
+    listEl.innerHTML = '';
+
+    try {
+      // گرفتن لیست کاربرا
+      const res = await fetch(`${API_URL}/users`);
+      if (!res.ok) throw new Error('خطا در دریافت لیست');
+      const students = await res.json();
+
+      // آمار
+      const confirmed = students.filter(s => s.status === 'تایید شده').length;
+      const pending = students.filter(s => s.status === 'در انتظار تایید').length;
+      const rejected = students.filter(s => s.status === 'رد شده').length;
+
+      statsEl.innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px;">
+          <div class="stat-box"><div class="num">${students.length}</div><div class="lbl">کل ثبت‌نام‌ها</div></div>
+          <div class="stat-box"><div class="num" style="color:#27ae60;">${confirmed}</div><div class="lbl">تایید شده</div></div>
+          <div class="stat-box"><div class="num" style="color:#856404;">${pending}</div><div class="lbl">در انتظار</div></div>
+          <div class="stat-box"><div class="num" style="color:#e74c3c;">${rejected}</div><div class="lbl">رد شده</div></div>
+        </div>
+      `;
+
+      if (students.length === 0) {
+        listEl.innerHTML = '<div class="empty">هنوز هیچ ثبت‌نامی وجود ندارد.</div>';
+        return;
+      }
+
+      listEl.innerHTML = students.map(s => {
+        const statusClass = s.status === 'تایید شده' ? 'green' : (s.status === 'رد شده' ? 'red' : 'yellow');
+        const coursesText = s.courses ? s.courses.join(' + ') : '—';
+        return `
+          <div class="user-card">
+            <h3>${s.name}</h3>
+            <p>📞 ${s.phone} ${s.email ? '| 📧 ' + s.email : ''}</p>
+            <p>📚 <strong>${coursesText}</strong> | 📊 ${s.level}</p>
+            <p>📅 ${s.created_at || '—'}</p>
+            <span class="badge ${statusClass}">${s.status}</span>
+            <div class="admin-actions">
+              <button class="btn small success" onclick="setStatus(${s.id}, 'تایید شده')">✅ تایید</button>
+              <button class="btn small danger" onclick="setStatus(${s.id}, 'رد شده')">❌ رد</button>
+              <button class="btn small gray" onclick="deleteUser(${s.id})">🗑 حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    } catch (err) {
+      statsEl.innerHTML = '';
+      listEl.innerHTML = `<div class="empty" style="color:#e74c3c;">❌ خطا در ارتباط با سرور: ${err.message}</div>`;
+    }
+  }
+
+  // ==================== تغییر وضعیت ====================
+  async function setStatus(id, status) {
+    try {
+      const res = await fetch(`${API_URL}/update-status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, status })
+      });
+      if (!res.ok) throw new Error('خطا در آپدیت');
+      showToast(`✅ وضعیت به «${status}» تغییر کرد`);
+      renderAdminPanel();
+    } catch (err) {
+      showToast('❌ خطا در آپدیت وضعیت');
+    }
+  }
+
+  // ==================== حذف کاربر ====================
+  async function deleteUser(id) {
+    if (!confirm('این ثبت‌نام حذف شود؟')) return;
+    try {
+      const res = await fetch(`${API_URL}/delete-user`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      if (!res.ok) throw new Error('خطا در حذف');
+      showToast('🗑 کاربر حذف شد');
+      renderAdminPanel();
+    } catch (err) {
+      showToast('❌ خطا در حذف');
+    }
+  }
+
+  // ==================== خروج ====================
+  function logout() {
+    sessionStorage.removeItem('is_admin');
+    document.getElementById('page-panel').classList.add('hidden');
+    document.getElementById('page-login').classList.remove('hidden');
+    document.getElementById('adminPass').value = '';
+  }
+
+  // ==================== چک دوره‌ای (هر ۱۵ ثانیه) ====================
+  setInterval(() => {
+    if (sessionStorage.getItem('is_admin') === 'true') {
+      renderAdminPanel();
+    }
+  }, 15000);
+
+  // ==================== بازیابی نشست ادمین ====================
+  (function init() {
+    if (sessionStorage.getItem('is_admin') === 'true') {
+      showPanel();
+    }
+  })();
+</script>
+</body>
+</html>
